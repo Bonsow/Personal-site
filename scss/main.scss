@@ -157,6 +157,9 @@ p  { font-size: $size-p;  font-weight: $weight-p; color: $color-text-muted; } //
 .footer {
   margin-top: $footer-padding; // space above the blue band
   padding-block: $footer-padding;
+  // Phones: the pages use viewport-fit=cover so the blue runs all the way down
+  // behind Safari's bottom toolbar / home bar; this keeps the content clear of it
+  padding-bottom: calc(#{$footer-padding} + env(safe-area-inset-bottom, 0px));
   padding-inline: $space-md;
   background: $color-primary;
   color: $color-text;

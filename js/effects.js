@@ -138,19 +138,33 @@ const FOOTER_WAVE_DAMPING = 0.4;    // 0–1: keep at or below ~0.6 at this stif
 })();
 
 // ===============================================================
-// Safari bottom strip: Safari paints the area under its bottom toolbar (and
-// any pull past the end of the page) with the page's root background,
-// which is the dark page colour, so a dark strip showed under the footer.
-// While the footer is on screen the root background becomes the footer
-// blue; the rest of the time it stays dark (so pulling down at the top of
-// the page still shows dark).
+// Safari bottom bleed: Safari colours the strip under its bottom search bar
+// from whatever is pinned to the bottom edge of the screen, not from the
+// page. A thin footer-blue strip is pinned there only while the footer
+// covers the bottom of the screen (it sits on top of the blue footer, so it
+// can't be seen; it just gives Safari the right colour). Footer top and
+// wave are untouched.
 // ===============================================================
-(function footerSafeAreaColor() {
+(function footerBottomBleed() {
   const footer = document.querySelector('.footer');
   if (!footer) return;
-  const root = document.documentElement;
 
-  new IntersectionObserver(([entry]) => {
-    root.style.backgroundColor = entry.isIntersecting ? 'var(--color-primary)' : 'var(--color-background)';
-  }).observe(footer);
+  const bleed = document.createElement('div');
+  bleed.className = 'footer-bleed';
+  bleed.setAttribute('aria-hidden', 'true');
+  document.body.append(bleed);
+
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    // On only when the footer reaches all the way down past the strip
+    const covers = footer.getBoundingClientRect().top < window.innerHeight - bleed.offsetHeight;
+    bleed.classList.toggle('is-on', covers);
+  };
+  const queue = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
 })();

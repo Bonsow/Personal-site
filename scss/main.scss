@@ -153,6 +153,23 @@ p  { font-size: $size-p;  font-weight: $weight-p; color: $color-text-muted; } //
   }
 }
 
+// Thin footer-blue strip pinned to the bottom edge while the footer covers
+// it (js/effects.js), so Safari colours the area under its search bar blue
+.footer-bleed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: $color-primary;
+  pointer-events: none;
+  visibility: hidden;
+
+  &.is-on {
+    visibility: visible;
+  }
+}
+
 // Footer
 .footer {
   margin-top: $footer-padding; // space above the blue band

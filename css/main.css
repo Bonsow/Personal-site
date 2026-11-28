@@ -1155,6 +1155,20 @@ p {
   font-weight: 300;
 }
 
+.footer-bleed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: #0077ff;
+  pointer-events: none;
+  visibility: hidden;
+}
+.footer-bleed.is-on {
+  visibility: visible;
+}
+
 .footer {
   margin-top: 80px;
   padding-block: 80px;

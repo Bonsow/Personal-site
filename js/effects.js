@@ -33,10 +33,10 @@ addEdgeBlur();
 const FOOTER_WAVE_GAIN = 6;          // bend per px scrolled per frame (in the SVG's 80-tall units)
 const FOOTER_WAVE_MAX = 40;          // furthest a point can move from its resting spot, up or down, in SVG units
                                      // (going up it also stops at the room above: --wave-room, 40px)
-const FOOTER_WAVE_SIDE_DELAY = 75;  // ms the left/right points lag behind the middle
+const FOOTER_WAVE_SIDE_DELAY = 120; // ms the left/right points lag behind the middle
 const FOOTER_WAVE_SIDE_AMOUNT = 1;   // 0–1: how far the sides bend compared with the middle
-const FOOTER_WAVE_STIFFNESS = 0.15;   // 0–1: how quickly the points chase their target
-const FOOTER_WAVE_DAMPING = 0.3;    // 0–1: keep at or below ~0.6 at this stiffness or it starts to bounce
+const FOOTER_WAVE_STIFFNESS = 0.1;    // 0–1: how quickly the points chase their target
+const FOOTER_WAVE_DAMPING = 0.4;    // 0–1: keep at or below ~0.6 at this stiffness or it starts to bounce
 
 (function footerWave() {
   const footer = document.querySelector('.footer');
@@ -134,5 +134,23 @@ const FOOTER_WAVE_DAMPING = 0.3;    // 0–1: keep at or below ~0.6 at this stif
       history.length = 0;
       requestAnimationFrame(tick);
     }
+  }).observe(footer);
+})();
+
+// ===============================================================
+// Safari bottom strip: Safari paints the area under its bottom toolbar (and
+// any pull past the end of the page) with the page's root background,
+// which is the dark page colour, so a dark strip showed under the footer.
+// While the footer is on screen the root background becomes the footer
+// blue; the rest of the time it stays dark (so pulling down at the top of
+// the page still shows dark).
+// ===============================================================
+(function footerSafeAreaColor() {
+  const footer = document.querySelector('.footer');
+  if (!footer) return;
+  const root = document.documentElement;
+
+  new IntersectionObserver(([entry]) => {
+    root.style.backgroundColor = entry.isIntersecting ? 'var(--color-primary)' : 'var(--color-background)';
   }).observe(footer);
 })();

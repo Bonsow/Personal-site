@@ -145,6 +145,8 @@ const FOOTER_WAVE_DAMPING = 0.4;    // 0–1: keep at or below ~0.6 at this stif
 // main.scss) keeps everything on screen looking exactly the same; Safari
 // only reads the colour value. Footer top and wave are untouched.
 // ===============================================================
+const FOOTER_BLEED_AFTER = 80; // px of footer on screen before the strip under Safari's bar turns blue
+
 (function footerBottomBleed() {
   const footer = document.querySelector('.footer');
   if (!footer) return;
@@ -154,8 +156,8 @@ const FOOTER_WAVE_DAMPING = 0.4;    // 0–1: keep at or below ~0.6 at this stif
 
   const update = () => {
     frame = 0;
-    const reachesBottom = footer.getBoundingClientRect().bottom <= window.innerHeight + 2 ||
-      footer.getBoundingClientRect().top < window.innerHeight * 0.5;
+    // On shortly after the footer scrolls into view
+    const reachesBottom = footer.getBoundingClientRect().top <= window.innerHeight - FOOTER_BLEED_AFTER;
     if (reachesBottom === on) return;
     on = reachesBottom;
     body.style.backgroundColor = on ? 'var(--color-primary)' : '';

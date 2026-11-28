@@ -31,30 +31,35 @@ addEdgeBlur();
 // as the before/after divider. Built here so it needs no HTML changes.
 // ===============================================================
 const FOOTER_WAVE_GAIN = 6;          // bend per px scrolled per frame (in the SVG's 80-tall units)
-const FOOTER_WAVE_MAX = 40;          // furthest the middle can bend, up or down, in SVG units (40 = half its height)
-const FOOTER_WAVE_SIDE_DELAY = 120;  // ms the left/right points lag behind the middle
+const FOOTER_WAVE_MAX = 40;          // furthest a point can move from its resting spot, up or down, in SVG units
+                                     // (going up it also stops at the room above: --wave-room, 40px)
+const FOOTER_WAVE_SIDE_DELAY = 75;  // ms the left/right points lag behind the middle
 const FOOTER_WAVE_SIDE_AMOUNT = 1;   // 0–1: how far the sides bend compared with the middle
-const FOOTER_WAVE_STIFFNESS = 0.1;   // 0–1: how quickly the points chase their target
-const FOOTER_WAVE_DAMPING = 0.4;    // 0–1: keep at or below ~0.6 at this stiffness or it starts to bounce
+const FOOTER_WAVE_STIFFNESS = 0.15;   // 0–1: how quickly the points chase their target
+const FOOTER_WAVE_DAMPING = 0.3;    // 0–1: keep at or below ~0.6 at this stiffness or it starts to bounce
 
 (function footerWave() {
   const footer = document.querySelector('.footer');
   if (!footer) return;
 
-  // Same size as the SVG file; the shape is rebuilt here so its points can move
+  footer.classList.add('has-wave');
+
+  // Same size as the SVG file (80 tall at rest); the shape is rebuilt here so
+  // its points can move. ROOM is extra space above it for the middle to rise
+  // into (--wave-room in the SCSS), so the shape's top sits at 0 and the
+  // viewBox starts at -ROOM.
   const W = 446.9;
   const H = 80;
+  const ROOM = parseFloat(getComputedStyle(footer).getPropertyValue('--wave-room')) || 40;
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('class', 'footer__wave');
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  // Scales with the footer's width, keeping the SVG's proportions, so the
-  // curve looks the same as in the artboard at every screen size
+  svg.setAttribute('viewBox', `0 ${-ROOM} ${W} ${H + ROOM}`);
+  svg.setAttribute('preserveAspectRatio', 'none'); // stretches to the footer's width at 80px tall
   svg.setAttribute('aria-hidden', 'true');
   const path = document.createElementNS(NS, 'path');
   svg.appendChild(path);
   footer.prepend(svg);
-  footer.classList.add('has-wave');
 
   // Smooth top edge through left → middle → right, shaped like a sine wave
   // (matches the artboards). Every point has flat (horizontal) handles, so
@@ -69,7 +74,11 @@ const FOOTER_WAVE_DAMPING = 0.4;    // 0–1: keep at or below ~0.6 at this stif
         `C${W / 2 + h},${mid} ${W - h},${right} ${W},${right} V${H + 4} H0 Z`
     );
   };
-  draw(0, 0, 0);
+  // All three points rest at the top of the 80-tall shape. They can rise
+  // into the room above and press down into the shape, never past either.
+  const REST = 0;
+  const place = (offset) => Math.max(-ROOM, Math.min(H, REST + offset));
+  draw(REST, REST, REST);
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // stays flat
 
   // A point that eases towards a target with no overshoot
@@ -100,19 +109,16 @@ const FOOTER_WAVE_DAMPING = 0.4;    // 0–1: keep at or below ~0.6 at this stif
 
     step(mid, target);
     step(side, sideTarget * FOOTER_WAVE_SIDE_AMOUNT);
-    // Positive presses the middle down (corners stay at the top, like your
-    // first artboard). Negative lifts it: rather than poking above the
-    // footer, the whole edge shifts down so the middle sits at the top and
-    // the corners drop (like your second artboard).
-    const lift = Math.max(0, -Math.min(side.x, mid.x));
-    draw(side.x + lift, mid.x + lift, side.x + lift);
+    // The middle always leads: it moves first (down when scrolling down,
+    // up when scrolling up) and the corners follow it a moment later.
+    draw(place(side.x), place(mid.x), place(side.x));
 
     const settled =
       Math.abs(mid.x) < 0.05 && Math.abs(mid.speed) < 0.05 &&
       Math.abs(side.x) < 0.05 && Math.abs(side.speed) < 0.05 &&
       history.every((h) => h.target === 0);
     if (!visible && settled) {
-      draw(0, 0, 0);
+      draw(REST, REST, REST);
       running = false;
       return;
     }

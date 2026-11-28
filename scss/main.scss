@@ -157,17 +157,24 @@ p  { font-size: $size-p;  font-weight: $weight-p; color: $color-text-muted; } //
 
   // With the wave (added by js/effects.js) the shape takes the place of the
   // top padding, and the blue starts below it so the curved edge shows.
-  // The wave is full-width, so its height is 100vw ÷ the SVG's ratio.
   &.has-wave {
+    --wave-room: #{$footer-wave-room}; // read by js/effects.js
+    margin-top: $footer-padding - $footer-wave-room; // same overall spacing as before
     padding-top: 0;
-    background: linear-gradient($color-primary, $color-primary) 0 calc(100vw / #{$footer-wave-ratio}) / 100% 100% no-repeat;
+    // Written as separate properties: in the one-line shorthand Sass read the
+    // "/" as division, which broke the rule and left the whole footer solid
+    // blue, hiding the wave.
+    background-color: transparent;
+    background-image: linear-gradient($color-primary, $color-primary);
+    background-position: 0 ($footer-wave-room + $footer-wave-height);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
   }
 
   &__wave {
     display: block;
     width: calc(100% + 2 * #{$space-md}); // full width, past the footer's side padding
-    aspect-ratio: #{$footer-wave-ratio};
-    height: auto;
+    height: $footer-wave-room + $footer-wave-height;
     margin-inline: calc(-1 * #{$space-md});
     fill: $color-primary;
   }

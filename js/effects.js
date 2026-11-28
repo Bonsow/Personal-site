@@ -138,45 +138,33 @@ const FOOTER_WAVE_DAMPING = 0.4;    // 0–1: keep at or below ~0.6 at this stif
 })();
 
 // ===============================================================
-// Safari bottom bleed: on iOS 26 Safari colours the strip under its bottom
-// search bar from (1) a fixed element touching the bottom edge, otherwise
-// (2) the <body> background colour. It only re-reads a fixed element when
-// one is added or removed, and ignores ones that are too small.
-// So while the footer covers the bottom of the screen:
-//  - a full-width footer-blue bar (FOOTER_BLEED_HEIGHT tall) is added at the
-//    bottom edge (it sits over the blue footer, so it can't be seen), and
-//    removed again when the footer leaves;
-//  - body's background colour also turns blue as a backup (a dark layer in
-//    main.scss keeps the visible page the same).
+// Safari bottom bleed (iOS 26): with nothing pinned to the bottom edge,
+// Safari's bottom bar stays see-through (the page shows through, blurred)
+// and the area past the end of the page takes the <body> background colour.
+// A pinned (position: fixed) element at the bottom would instead turn the
+// bar into a solid fill over the page, covering the footer text, so none is
+// used. Safari re-reads the colour while you scroll, so the body colour
+// switches to the footer blue once the footer's wave has scrolled up past
+// the bottom of the screen, and back to dark when you scroll up again.
+// A dark layer in main.scss keeps everything on screen looking the same.
 // Footer top and wave are untouched.
 // ===============================================================
-const FOOTER_BLEED_HEIGHT = 40; // px: height of the bottom bar Safari samples
-
 (function footerBottomBleed() {
   const footer = document.querySelector('.footer');
   if (!footer) return;
   const body = document.body;
-
-  const bar = document.createElement('div');
-  bar.className = 'footer-bleed';
-  bar.setAttribute('aria-hidden', 'true');
-  bar.style.cssText =
-    `position: fixed; left: 0; right: 0; bottom: 0; height: ${FOOTER_BLEED_HEIGHT}px;` +
-    'background-color: var(--color-primary); pointer-events: none; z-index: 1;'; // footer text sits above it (main.scss)
+  const wave = footer.querySelector('.footer__wave');
 
   let on = null;
   let frame = 0;
   const update = () => {
     frame = 0;
-    // On once the animated wave at the top of the footer has scrolled up past
-    // the bar, so the bar only ever sits over solid footer blue
-    const wave = footer.querySelector('.footer__wave');
-    const solidTop = wave ? wave.getBoundingClientRect().bottom : footer.getBoundingClientRect().top; // (SVGs have no offsetHeight)
-    const covers = solidTop <= window.innerHeight - FOOTER_BLEED_HEIGHT;
-    if (covers === on) return;
-    on = covers;
-    if (on) body.append(bar);
-    else bar.remove();
+    // On once the bottom of the wave is above the bottom of the screen
+    // (SVGs have no offsetHeight, so measure its box)
+    const solidTop = wave ? wave.getBoundingClientRect().bottom : footer.getBoundingClientRect().top;
+    const reached = solidTop <= window.innerHeight;
+    if (reached === on) return;
+    on = reached;
     body.style.backgroundColor = on ? 'var(--color-primary)' : '';
   };
   const queue = () => {

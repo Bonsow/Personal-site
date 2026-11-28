@@ -166,9 +166,8 @@ p  { font-size: $size-p;  font-weight: $weight-p; color: $color-text-muted; } //
   // behind Safari's bottom toolbar / home bar; this keeps the content clear of it
   padding-bottom: calc(#{$footer-padding} + env(safe-area-inset-bottom, 0px));
 
-  // Touch screens: Safari's bottom bar (now tinted footer blue) is drawn on top
-  // of the page, so give the footer extra room at the end for the last links
-  // to clear it
+  // Touch screens: room at the end so the last links can scroll clear of
+  // Safari's floating bottom bar
   @media (hover: none) {
     padding-bottom: calc(#{$footer-padding + $footer-toolbar-room} + env(safe-area-inset-bottom, 0px));
   }
@@ -202,8 +201,6 @@ p  { font-size: $size-p;  font-weight: $weight-p; color: $color-text-muted; } //
 
   // Figma: horizontal auto layout, "Auto" (space-between) gaps, $footer-width wide
   &__inner {
-    position: relative;
-    z-index: 2; // above the Safari bottom bar (js/effects.js), so the text always shows
     width: 100%;
     max-width: $footer-width;
     margin-inline: auto;

@@ -139,27 +139,41 @@ const FOOTER_WAVE_DAMPING = 0.4;    // 0–1: keep at or below ~0.6 at this stif
 
 // ===============================================================
 // Safari bottom bleed: on iOS 26 Safari colours the strip under its bottom
-// search bar from the <body> background colour (theme-color is ignored).
-// While the footer reaches the bottom of the screen, body's background
-// colour becomes the footer blue. A dark layer painted over the body (see
-// main.scss) keeps everything on screen looking exactly the same; Safari
-// only reads the colour value. Footer top and wave are untouched.
+// search bar from (1) a fixed element touching the bottom edge, otherwise
+// (2) the <body> background colour. It only re-reads a fixed element when
+// one is added or removed, and ignores ones that are too small.
+// So while the footer covers the bottom of the screen:
+//  - a full-width footer-blue bar (FOOTER_BLEED_HEIGHT tall) is added at the
+//    bottom edge (it sits over the blue footer, so it can't be seen), and
+//    removed again when the footer leaves;
+//  - body's background colour also turns blue as a backup (a dark layer in
+//    main.scss keeps the visible page the same).
+// Footer top and wave are untouched.
 // ===============================================================
-const FOOTER_BLEED_AFTER = 80; // px of footer on screen before the strip under Safari's bar turns blue
+const FOOTER_BLEED_HEIGHT = 40; // px: height of the bottom bar Safari samples
 
 (function footerBottomBleed() {
   const footer = document.querySelector('.footer');
   if (!footer) return;
   const body = document.body;
+
+  const bar = document.createElement('div');
+  bar.className = 'footer-bleed';
+  bar.setAttribute('aria-hidden', 'true');
+  bar.style.cssText =
+    `position: fixed; left: 0; right: 0; bottom: 0; height: ${FOOTER_BLEED_HEIGHT}px;` +
+    'background-color: var(--color-primary); pointer-events: none; z-index: 5;';
+
   let on = null;
   let frame = 0;
-
   const update = () => {
     frame = 0;
-    // On shortly after the footer scrolls into view
-    const reachesBottom = footer.getBoundingClientRect().top <= window.innerHeight - FOOTER_BLEED_AFTER;
-    if (reachesBottom === on) return;
-    on = reachesBottom;
+    // On once the footer covers the bottom of the screen at least as tall as the bar
+    const covers = footer.getBoundingClientRect().top <= window.innerHeight - FOOTER_BLEED_HEIGHT;
+    if (covers === on) return;
+    on = covers;
+    if (on) body.append(bar);
+    else bar.remove();
     body.style.backgroundColor = on ? 'var(--color-primary)' : '';
   };
   const queue = () => {

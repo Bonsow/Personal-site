@@ -166,6 +166,9 @@ const FOOTER_WAVE_DAMPING = 0.4;    // 0–1: keep at or below ~0.6 at this stif
     if (reached === on) return;
     on = reached;
     body.style.backgroundColor = on ? 'var(--color-primary)' : '';
+    // The page root too, so a sub-pixel sliver past the end of the footer
+    // also shows blue instead of the dark page colour
+    document.documentElement.style.backgroundColor = on ? 'var(--color-primary)' : '';
   };
   const queue = () => {
     if (!frame) frame = requestAnimationFrame(update);

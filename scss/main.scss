@@ -177,7 +177,9 @@ p  { font-size: $size-p;  font-weight: $weight-p; color: $color-text-muted; } //
     // blue, hiding the wave.
     background-color: transparent;
     background-image: linear-gradient($color-primary, $color-primary);
-    background-position: 0 ($footer-wave-room + $footer-wave-height);
+    // Starts $footer-bleed above the wave's bottom edge (hidden behind the
+    // wave's own blue), so no hairline can show between the two
+    background-position: 0 ($footer-wave-room + $footer-wave-height - $footer-bleed);
     background-size: 100% 100%;
     background-repeat: no-repeat;
   }

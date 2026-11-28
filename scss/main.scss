@@ -37,6 +37,11 @@ body {
   color: $color-text;
   background-color: $color-background; // js/effects.js switches this to blue at the footer (Safari's bottom bar reads it)
   background-image: linear-gradient($color-background, $color-background); // what you actually see: always dark
+  // Stops just short of the end of the page, so where the footer's last edge
+  // lands between pixels no dark hairline shows under it (some pages end on a
+  // fraction of a pixel); the footer covers this sliver anyway
+  background-size: 100% calc(100% - #{$footer-bleed * 2});
+  background-repeat: no-repeat;
 }
 
 // Type scale (sizes live in _variables.scss)
@@ -162,6 +167,7 @@ p  { font-size: $size-p;  font-weight: $weight-p; color: $color-text-muted; } //
 .footer {
   margin-top: $footer-padding; // space above the blue band
   padding-block: $footer-padding; // bottom matches the 80px of blue above the text
+  box-shadow: 0 $footer-bleed 0 $color-primary; // bleeds a hair past the bottom edge (doesn't add scroll)
   padding-inline: $space-md;
   background: $color-primary;
   color: $color-text;

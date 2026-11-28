@@ -1040,6 +1040,8 @@ body {
   color: #ffffff;
   background-color: #000b18;
   background-image: linear-gradient(#000b18, #000b18);
+  background-size: 100% calc(100% - 4px);
+  background-repeat: no-repeat;
 }
 
 h1 {
@@ -1163,6 +1165,7 @@ p {
 .footer {
   margin-top: 80px;
   padding-block: 80px;
+  box-shadow: 0 2px 0 #0077ff;
   padding-inline: clamp(1rem, 2vw, 1.5rem);
   background: #0077ff;
   color: #ffffff;

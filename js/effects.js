@@ -162,14 +162,17 @@ const FOOTER_BLEED_HEIGHT = 40; // px: height of the bottom bar Safari samples
   bar.setAttribute('aria-hidden', 'true');
   bar.style.cssText =
     `position: fixed; left: 0; right: 0; bottom: 0; height: ${FOOTER_BLEED_HEIGHT}px;` +
-    'background-color: var(--color-primary); pointer-events: none; z-index: 5;';
+    'background-color: var(--color-primary); pointer-events: none; z-index: 1;'; // footer text sits above it (main.scss)
 
   let on = null;
   let frame = 0;
   const update = () => {
     frame = 0;
-    // On once the footer covers the bottom of the screen at least as tall as the bar
-    const covers = footer.getBoundingClientRect().top <= window.innerHeight - FOOTER_BLEED_HEIGHT;
+    // On once the animated wave at the top of the footer has scrolled up past
+    // the bar, so the bar only ever sits over solid footer blue
+    const wave = footer.querySelector('.footer__wave');
+    const solidTop = wave ? wave.getBoundingClientRect().bottom : footer.getBoundingClientRect().top; // (SVGs have no offsetHeight)
+    const covers = solidTop <= window.innerHeight - FOOTER_BLEED_HEIGHT;
     if (covers === on) return;
     on = covers;
     if (on) body.append(bar);

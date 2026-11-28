@@ -1186,6 +1186,8 @@ p {
   fill: #0077ff;
 }
 .footer__inner {
+  position: relative;
+  z-index: 2;
   width: 100%;
   max-width: 1440px;
   margin-inline: auto;

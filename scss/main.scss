@@ -195,6 +195,8 @@ p  { font-size: $size-p;  font-weight: $weight-p; color: $color-text-muted; } //
 
   // Figma: horizontal auto layout, "Auto" (space-between) gaps, $footer-width wide
   &__inner {
+    position: relative;
+    z-index: 2; // above the Safari bottom bar (js/effects.js), so the text always shows
     width: 100%;
     max-width: $footer-width;
     margin-inline: auto;

@@ -159,7 +159,10 @@ window.addEventListener('resize', () => {
 // ---------------------------------------------------------------
 // Parallax: as the page scrolls, push the particles back down by part of
 // the scroll distance so they move slower than the name.
-const particleCanvas = document.querySelector('.hero__particles-canvas');
+// Off on phones and tablets (no hover): their scroll updates arrive late,
+// which made the particles lag and rubber-band. There the particles simply
+// move with the name (the extra canvas room above is dropped in the SCSS).
+const particleCanvas = CAN_HOVER ? document.querySelector('.hero__particles-canvas') : null;
 
 function updateParallax(scroll) {
   if (!particleCanvas) return;

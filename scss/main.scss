@@ -111,6 +111,12 @@ p  { font-size: $size-p;  font-weight: $weight-p; color: $color-text-muted; } //
   &__particles-canvas {
     position: absolute;
     top: -$parallax-room;
+
+    // No parallax on touch screens (js/main.js), so no extra room needed:
+    // a smaller canvas is also less for the phone to draw
+    @media (hover: none) {
+      top: 0;
+    }
     bottom: 0;
     left: 0;
     right: 0;

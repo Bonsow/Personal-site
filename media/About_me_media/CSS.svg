@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:svg="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Generator: Adobe Illustrator 30.0.0, SVG Export Plug-In . SVG Version: 2.1.1 Build 123)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #264de4;
+      }
+
+      .st1 {
+        fill: #fff;
+      }
+
+      .st2 {
+        fill: #ebebeb;
+      }
+
+      .st3 {
+        fill: #2965f1;
+      }
+    </style>
+  </defs>
+  <g id="svg3476" sodipodi:docname="CSS3.svg">
+    <sodipodi:namedview id="base" bordercolor="#666666" borderopacity="1.0" fit-margin-bottom="0" fit-margin-left="0" fit-margin-right="0" fit-margin-top="0" inkscape:current-layer="layer1" inkscape:cx="181.367" inkscape:cy="256" inkscape:document-units="px" inkscape:pageopacity="0.0" inkscape:pageshadow="2" inkscape:window-height="704" inkscape:window-maximized="1" inkscape:window-width="1366" inkscape:window-x="0" inkscape:window-y="27" inkscape:zoom="0.35" pagecolor="#ffffff" showgrid="false"/>
+    <g id="layer1" inkscape:groupmode="layer" inkscape:label="Calque 1">
+      <g id="g3013">
+        <polygon id="polygon2989" class="st0" points="481.4 0 440.3 460.1 255.7 511.3 71.6 460.2 30.6 0 481.4 0"/>
+        <polygon id="polygon2991" class="st3" points="405.2 430.8 440.3 37.6 256 37.6 256 472.2 405.2 430.8"/>
+        <polygon id="polygon2993" class="st2" points="124.6 208.3 129.7 264.7 256 264.7 256 208.3 124.6 208.3"/>
+        <polygon id="polygon2995" class="st2" points="256 94.1 255.8 94.1 114.5 94.1 119.6 150.5 256 150.5 256 94.1"/>
+        <polygon id="polygon2997" class="st2" points="256 413.6 256 354.9 255.8 354.9 192.9 338 188.9 293 158.3 293 132.2 293 140.1 381.6 255.7 413.7 256 413.6"/>
+        <polygon id="polygon3005" class="st1" points="325.3 264.7 318.8 337.9 255.8 354.9 255.8 413.6 371.5 381.6 372.4 372 385.6 223.5 387 208.3 397.2 94.1 255.8 94.1 255.8 150.5 335.3 150.5 330.2 208.3 255.8 208.3 255.8 264.7 325.3 264.7"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -40,24 +40,16 @@
       <!-- Where I've been -->
       <section class="about-section">
         <h1>Where I’ve been</h1>
-        <ul class="jobs">
-          <li class="job">
-            <div class="job__logo placeholder" aria-hidden="true"></div>
-            <div>
-              <h2 class="job__company">Company Name</h2>
-              <p class="job__role">Role</p>
-              <p class="label job__dates">2026 - Present</p>
-            </div>
-          </li>
-          <li class="job">
-            <div class="job__logo placeholder" aria-hidden="true"></div>
-            <div>
-              <h2 class="job__company">Company Name</h2>
-              <p class="job__role">Role</p>
-              <p class="label job__dates">2025 - 2026</p>
-            </div>
-          </li>
-        </ul>
+        <!-- Filled in from js/data/jobs.json (shown in the order listed there) -->
+        <ul class="jobs" id="jobs"></ul>
+      </section>
+
+      <!-- My skills: clicking a logo types its name into the heading (js/about.js) -->
+      <section class="about-section">
+        <h1 id="skills-title">My skills</h1>
+        <p class="visually-hidden" id="skills-status" aria-live="polite"></p>
+        <!-- Filled in from js/data/skills.json -->
+        <ul class="skills" id="skills"></ul>
       </section>
 
       <!-- Beyond design -->

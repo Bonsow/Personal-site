@@ -1,0 +1,12 @@
+{
+  "skills": [
+    { "name": "Figma", "icon": "media/About_me_media/figma.svg", "rounded": true },
+    { "name": "Illustrator", "icon": "media/About_me_media/Illustrator.svg", "rounded": true },
+    { "name": "Photoshop", "icon": "media/About_me_media/Photoshop.svg", "rounded": true },
+    { "name": "CSS", "icon": "media/About_me_media/CSS.svg", "rounded": false },
+    { "name": "HTML", "icon": "media/About_me_media/HTML.svg", "rounded": false },
+    { "name": "Blender", "icon": "media/About_me_media/Blender.svg", "rounded": false },
+    { "name": "Unreal Engine", "icon": "media/About_me_media/UnrealEngine.svg", "rounded": true },
+    { "name": "JavaScript", "icon": "media/About_me_media/Javascript.svg", "rounded": true }
+  ]
+}

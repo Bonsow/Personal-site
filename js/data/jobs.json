@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "company": "Ampifi",
+      "role": "Product Designer & Management Intern",
+      "start": "2026",
+      "end": "Present",
+      "logo": "media/About_me_media/ampifi.svg"
+    },
+    {
+      "company": "Custom Stickers",
+      "role": "Design & Fullfillment",
+      "start": "2025",
+      "end": "2026",
+      "logo": "media/About_me_media/Customstickers.svg"
+    }
+  ]
+}

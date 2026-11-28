@@ -1,4 +1,190 @@
 // ---------------------------------------------------------------
+// Where I've been — built from js/data/jobs.json
+// Each job: company, role, start, end, and an optional logo path.
+// ---------------------------------------------------------------
+async function renderJobs() {
+  const list = document.getElementById('jobs');
+  if (!list) return;
+
+  let jobs = [];
+  try {
+    const response = await fetch('js/data/jobs.json');
+    if (!response.ok) throw new Error(`jobs.json: ${response.status}`);
+    jobs = (await response.json()).jobs || [];
+  } catch (err) {
+    console.error('Could not load js/data/jobs.json', err);
+    return;
+  }
+
+  list.replaceChildren(
+    ...jobs.map((job) => {
+      const item = document.createElement('li');
+      item.className = 'job';
+
+      // Logo image, or the placeholder box until there is one
+      let logo;
+      if (job.logo) {
+        logo = document.createElement('img');
+        logo.className = 'job__logo';
+        logo.src = job.logo;
+        logo.alt = '';
+        logo.loading = 'lazy';
+      } else {
+        logo = document.createElement('div');
+        logo.className = 'job__logo placeholder';
+      }
+      logo.setAttribute('aria-hidden', 'true');
+
+      const text = document.createElement('div');
+      const company = document.createElement('h2');
+      company.className = 'job__company';
+      company.textContent = job.company || '';
+      const role = document.createElement('p');
+      role.className = 'job__role';
+      role.textContent = job.role || '';
+      const dates = document.createElement('p');
+      dates.className = 'label job__dates';
+      dates.textContent = [job.start, job.end].filter(Boolean).join(' - ');
+      text.append(company, role, dates);
+
+      item.append(logo, text);
+      return item;
+    })
+  );
+}
+
+renderJobs();
+
+// ---------------------------------------------------------------
+// My skills — built from js/data/skills.json
+// Clicking a logo grows it and types its name into the section heading;
+// clicking it again types "My skills" back.
+// ---------------------------------------------------------------
+const SKILLS_TITLE = 'My skills';
+const SKILL_TYPE_SPEED = 45;       // ms per letter typed
+const SKILL_GROW_PERCENT = 45;     // % the clicked logo grows (25 = 1.25× its size)
+const PHONE_MAX_WIDTH = 600;       // matches $bp-mobile in the SCSS
+const SKILL_GROW_DURATION = 600;   // ms for the elastic-out grow / shrink
+
+async function renderSkills() {
+  const list = document.getElementById('skills');
+  const title = document.getElementById('skills-title');
+  const status = document.getElementById('skills-status');
+  if (!list) return;
+
+  let skills = [];
+  try {
+    const response = await fetch('js/data/skills.json');
+    if (!response.ok) throw new Error(`skills.json: ${response.status}`);
+    skills = (await response.json()).skills || [];
+  } catch (err) {
+    console.error('Could not load js/data/skills.json', err);
+    return;
+  }
+
+  // How much bigger the clicked logo's share of its row must be so it ends up
+  // SKILL_GROW_PERCENT bigger, with the rest of the row shrinking to fit.
+  // (n logos in the row, grow factor p: share = p(n − 1) / (n − p))
+  const growShare = (n) => {
+    const p = 1 + SKILL_GROW_PERCENT / 100;
+    return n > 1 ? (p * (n - 1)) / (n - p) : 1;
+  };
+  list.style.setProperty('--skill-flex', growShare(skills.length)); // desktop: one row
+  list.style.setProperty('--skill-flex-mobile', growShare(Math.min(4, skills.length))); // phones: 4 per row
+  list.style.setProperty('--skill-grow-duration', `${SKILL_GROW_DURATION}ms`);
+
+  // Every row is always as tall as a grown logo, so selecting one never
+  // pushes the sections below around. Re-measured when the width changes.
+  const isPhone = window.matchMedia(`(max-width: ${PHONE_MAX_WIDTH}px)`);
+  const setRowHeight = () => {
+    const perRow = isPhone.matches ? Math.min(4, skills.length) : skills.length;
+    const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+    const logo = (list.clientWidth - gap * (perRow - 1)) / perRow;
+    list.style.setProperty('--skill-row-height', `${Math.ceil(logo * (1 + SKILL_GROW_PERCENT / 100))}px`);
+  };
+  new ResizeObserver(setRowHeight).observe(list);
+  isPhone.addEventListener('change', setRowHeight);
+  setRowHeight();
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let typing = 0; // bumps on every click, so an older animation stops
+
+  // Erase the heading, then type the new text letter by letter
+  const typeTitle = async (text) => {
+    if (!title) return;
+    const run = ++typing;
+    if (status) status.textContent = text; // screen readers hear it once
+    if (reduced) {
+      title.textContent = text;
+      return;
+    }
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    // Clear it instantly, to an invisible character (never truly empty) so
+    // the heading keeps its height and nothing below it jumps
+    title.textContent = '\u200b';
+    for (let i = 1; i <= text.length; i++) {
+      if (run !== typing) return;
+      title.textContent = text.slice(0, i);
+      await wait(SKILL_TYPE_SPEED);
+    }
+  };
+
+  let selected = null;
+  const items = [];
+
+  // Select a logo (or null to clear): grows it, shrinks the rest, retypes the heading
+  const select = (item, name) => {
+    if (selected) {
+      selected.classList.remove('is-selected');
+      selected.querySelector('.skill').setAttribute('aria-pressed', 'false');
+    }
+    selected = item;
+    if (selected) {
+      selected.classList.add('is-selected');
+      selected.querySelector('.skill').setAttribute('aria-pressed', 'true');
+    }
+    typeTitle(selected ? name : SKILLS_TITLE);
+  };
+
+  // Clicking anywhere outside the logos puts everything back
+  document.addEventListener('click', (e) => {
+    if (selected && !e.target.closest('.skill')) select(null);
+  });
+  skills.forEach((skill, index) => {
+      const item = document.createElement('li');
+      item.className = 'skills__item';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'skill';
+      button.setAttribute('aria-label', skill.name || '');
+      button.setAttribute('aria-pressed', 'false');
+
+      const icon = document.createElement('img');
+      icon.className = `skill__icon${skill.rounded ? ' skill__icon--rounded' : ''}`;
+      icon.src = skill.icon || '';
+      icon.alt = '';
+      icon.loading = 'lazy';
+      button.append(icon);
+
+      button.addEventListener('click', () => select(selected === item ? null : item, skill.name));
+
+      item.append(button);
+      items.push(item);
+
+      // Phones: start a new row after every 4th logo
+      if ((index + 1) % 4 === 0 && index < skills.length - 1) {
+        const lineBreak = document.createElement('li');
+        lineBreak.className = 'skills__break';
+        lineBreak.setAttribute('aria-hidden', 'true');
+        items.push(lineBreak);
+      }
+  });
+  list.replaceChildren(...items);
+}
+
+renderSkills();
+
+// ---------------------------------------------------------------
 // Geometry Dash levels — built from js/data/gd-levels.js
 // ---------------------------------------------------------------
 function escapeHtml(value) {

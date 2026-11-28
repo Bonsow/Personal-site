@@ -73,7 +73,7 @@ $ease-elastic: linear(0, 0.325, 0.601, 0.808, 0.945, 1.025, 1.061, 1.07, 1.063, 
 // apart; everything else (sections, cards, separate items) is $gap.
 // Component internals (buttons in cards, nav, footer) keep their own values.
 $gap-tight: 10px;
-$gap: 20px;
+$gap: 40px;
 
 // Inner pages (about, etc.)
 $page-width: $content-width; // content column, matches the nav
@@ -82,7 +82,9 @@ $radius: 16px;               // cards
 $radius-sm: 10px;            // logos, previews, media
 $fun-icon-size: 86px;        // card icon when closed
 $fun-icon-size-open: 30px;   // card icon when open
-$level-preview-max: 300px;   // GD preview videos never get wider than this
+$fun-icon-size-mobile: 32px; // card icon on phones, open or closed
+$skill-gap: 20px;            // space between skill logos
+$level-preview-max: 400px;   // GD preview videos never get wider than this (desktop; full width on phones)
 $level-columns: 3;           // GD levels per row (above mobile)
 
 // Projects pages (projects.html, project.html)

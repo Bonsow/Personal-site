@@ -1163,14 +1163,6 @@ p {
 .footer {
   margin-top: 80px;
   padding-block: 80px;
-  padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
-}
-@media (hover: none) {
-  .footer {
-    padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px));
-  }
-}
-.footer {
   padding-inline: clamp(1rem, 2vw, 1.5rem);
   background: #0077ff;
   color: #ffffff;

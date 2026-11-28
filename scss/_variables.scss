@@ -42,7 +42,6 @@ $content-width: 1440px;
 $footer-width: $content-width; // interior frame
 $footer-stack-below: 800px;    // footer columns stack on screens narrower than this
 $footer-padding: 80px;       // bottom, and the space above the footer
-$footer-toolbar-room: 80px;  // extra bottom room on touch screens so the last links clear Safari's bottom bar
 $footer-wave-height: 80px;   // the wave shape's height at rest (replaces the top padding; matches the SVG's 80 height)
 $footer-wave-room: 40px;     // extra space above it that the middle can rise into (taken out of the space above the footer)
 $size-footer-heading: 2rem;  // 32px

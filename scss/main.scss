@@ -28,10 +28,15 @@ html {
   }
 }
 
+html {
+  background-color: $color-background; // keeps the body's colour from spreading past the page
+}
+
 body {
   font-family: $font;
   color: $color-text;
-  background: $color-background;
+  background-color: $color-background; // js/effects.js switches this to blue at the footer (Safari's bottom bar reads it)
+  background-image: linear-gradient($color-background, $color-background); // what you actually see: always dark
 }
 
 // Type scale (sizes live in _variables.scss)
@@ -150,23 +155,6 @@ p  { font-size: $size-p;  font-weight: $weight-p; color: $color-text-muted; } //
     margin-top: calc(var(--name-size) * 0.1);
     font-size: calc(var(--name-size) * 0.22);
     font-weight: 300;
-  }
-}
-
-// Thin footer-blue strip pinned to the bottom edge while the footer covers
-// it (js/effects.js), so Safari colours the area under its search bar blue
-.footer-bleed {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 4px;
-  background: $color-primary;
-  pointer-events: none;
-  visibility: hidden;
-
-  &.is-on {
-    visibility: visible;
   }
 }
 

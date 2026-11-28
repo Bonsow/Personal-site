@@ -138,28 +138,27 @@ const FOOTER_WAVE_DAMPING = 0.4;    // 0–1: keep at or below ~0.6 at this stif
 })();
 
 // ===============================================================
-// Safari bottom bleed: Safari colours the strip under its bottom search bar
-// from whatever is pinned to the bottom edge of the screen, not from the
-// page. A thin footer-blue strip is pinned there only while the footer
-// covers the bottom of the screen (it sits on top of the blue footer, so it
-// can't be seen; it just gives Safari the right colour). Footer top and
-// wave are untouched.
+// Safari bottom bleed: on iOS 26 Safari colours the strip under its bottom
+// search bar from the <body> background colour (theme-color is ignored).
+// While the footer reaches the bottom of the screen, body's background
+// colour becomes the footer blue. A dark layer painted over the body (see
+// main.scss) keeps everything on screen looking exactly the same; Safari
+// only reads the colour value. Footer top and wave are untouched.
 // ===============================================================
 (function footerBottomBleed() {
   const footer = document.querySelector('.footer');
   if (!footer) return;
-
-  const bleed = document.createElement('div');
-  bleed.className = 'footer-bleed';
-  bleed.setAttribute('aria-hidden', 'true');
-  document.body.append(bleed);
-
+  const body = document.body;
+  let on = null;
   let frame = 0;
+
   const update = () => {
     frame = 0;
-    // On only when the footer reaches all the way down past the strip
-    const covers = footer.getBoundingClientRect().top < window.innerHeight - bleed.offsetHeight;
-    bleed.classList.toggle('is-on', covers);
+    const reachesBottom = footer.getBoundingClientRect().bottom <= window.innerHeight + 2 ||
+      footer.getBoundingClientRect().top < window.innerHeight * 0.5;
+    if (reachesBottom === on) return;
+    on = reachesBottom;
+    body.style.backgroundColor = on ? 'var(--color-primary)' : '';
   };
   const queue = () => {
     if (!frame) frame = requestAnimationFrame(update);

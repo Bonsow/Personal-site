@@ -129,6 +129,7 @@ function openCaseStudy(id, { push = true } = {}) {
     csLenis?.start();
     csLenis?.scrollTo(0, { immediate: true });
     csLenis?.resize();
+    navScrollSource = csLenis; // the × button (nav) springs with the overlay's scrolling
     csTitle.focus({ preventScroll: true });
 
     // 3: content sweeps in top → bottom
@@ -166,6 +167,7 @@ function closeCaseStudy({ fromHistory = false } = {}) {
     // down jumped to the top first). Ignoring pointer input instead keeps
     // wheel / touch from scrolling it while it animates away.
     csRoot.style.pointerEvents = 'none';
+    navScrollSource = null; // back to springing with the page's scrolling
 
     // 1: × morphs back into the nav
     setNavCase(false);

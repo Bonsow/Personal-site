@@ -11,12 +11,20 @@ const NAV_DAMPING = 0.5;   // 0–1: lower = settles faster, higher = more bounc
 // ---------------------------------------------------------------
 
 const nav = document.querySelector('.nav');
+// Also moves the standalone project page's × button (project.html has no nav)
+const navMovers = [nav, document.querySelector('.project-close-bar')].filter(Boolean);
 let navShift = 0; // current position (px)
 let navSpeed = 0; // current spring velocity
 
+// Whatever is scrolling right now. The case study overlay scrolls with its
+// own Lenis, so js/case-study.js points this at that one while it's open
+// (that's when the nav is the × button).
+let navScrollSource = null;
+
 function animateNav() {
-  if (nav) {
-    const target = Math.max(-NAV_MAX_SHIFT, Math.min(NAV_MAX_SHIFT, -lenis.velocity * NAV_STRENGTH));
+  if (navMovers.length) {
+    const velocity = (navScrollSource || lenis).velocity;
+    const target = Math.max(-NAV_MAX_SHIFT, Math.min(NAV_MAX_SHIFT, -velocity * NAV_STRENGTH));
 
     // Spring: accelerate toward the target, then lose some speed each frame
     navSpeed += (target - navShift) * NAV_STIFFNESS;
@@ -27,7 +35,7 @@ function animateNav() {
       navShift = 0;
       navSpeed = 0;
     }
-    nav.style.transform = `translate3d(0, ${navShift.toFixed(2)}px, 0)`;
+    navMovers.forEach((el) => (el.style.transform = `translate3d(0, ${navShift.toFixed(2)}px, 0)`));
   }
   requestAnimationFrame(animateNav);
 }

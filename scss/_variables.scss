@@ -1,3 +1,4 @@
+@use 'sass:math';
 // Colors — change these to restyle the whole site
 $color-primary: #0077ff;    // the blue: accents, dates, footer, hero name
 $color-background: #000b18; // page background (near-black navy)
@@ -41,7 +42,8 @@ $content-width: 1440px;
 // Footer — matches the Figma frame
 $footer-width: $content-width; // interior frame
 $footer-stack-below: 800px;    // footer columns stack on screens narrower than this
-$footer-padding: 80px;       // top & bottom
+$footer-padding: 80px;       // bottom, and the space above the footer
+$footer-wave-ratio: math.div(446.9, 80); // the wave at the top keeps the SVG's proportions (replaces the top padding)
 $size-footer-heading: 2rem;  // 32px
 $size-footer-text: 1rem;     // 16px
 $size-footer-icon: 1rem;     // 16px tall

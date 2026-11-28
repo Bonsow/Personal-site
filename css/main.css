@@ -1059,6 +1059,18 @@ p {
   background: #0077ff;
   color: #ffffff;
 }
+.footer.has-wave {
+  padding-top: 0;
+  background: linear-gradient(#0077ff, #0077ff) 0 calc(100vw / 5.58625)/100% 100% no-repeat;
+}
+.footer__wave {
+  display: block;
+  width: calc(100% + 2 * clamp(1rem, 2vw, 1.5rem));
+  aspect-ratio: 5.58625;
+  height: auto;
+  margin-inline: calc(-1 * clamp(1rem, 2vw, 1.5rem));
+  fill: #0077ff;
+}
 .footer__inner {
   width: 100%;
   max-width: 1440px;

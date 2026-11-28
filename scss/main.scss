@@ -155,6 +155,23 @@ p  { font-size: $size-p;  font-weight: $weight-p; color: $color-text-muted; } //
   background: $color-primary;
   color: $color-text;
 
+  // With the wave (added by js/effects.js) the shape takes the place of the
+  // top padding, and the blue starts below it so the curved edge shows.
+  // The wave is full-width, so its height is 100vw ÷ the SVG's ratio.
+  &.has-wave {
+    padding-top: 0;
+    background: linear-gradient($color-primary, $color-primary) 0 calc(100vw / #{$footer-wave-ratio}) / 100% 100% no-repeat;
+  }
+
+  &__wave {
+    display: block;
+    width: calc(100% + 2 * #{$space-md}); // full width, past the footer's side padding
+    aspect-ratio: #{$footer-wave-ratio};
+    height: auto;
+    margin-inline: calc(-1 * #{$space-md});
+    fill: $color-primary;
+  }
+
   // Figma: horizontal auto layout, "Auto" (space-between) gaps, $footer-width wide
   &__inner {
     width: 100%;
